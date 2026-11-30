@@ -1,0 +1,11 @@
+{
+  "files": [],
+  "include": ["src/**/*.ts", "src/environments/**/*"],
+  "exclude": ["**/*.spec.ts"],
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"],
+      "environments/*": ["./src/environments/*"]
+    }
+  }
+}

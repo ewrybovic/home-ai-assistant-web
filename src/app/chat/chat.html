@@ -1,0 +1,43 @@
+<p-card header="Home AI Assistant" class="chat-card">
+  <!-- Scrollable Messages Container -->
+  <p-scroll-panel [style]="{ width: '100%', height: '450px' }" styleClass="chat-scroll-panel">
+    <div class="chat-messages">
+      @for (msg of messages(); track msg.timestamp) {
+        <div class="message-wrapper" [class.user]="msg.sender === 'user'" [class.assistant]="msg.sender === 'assistant'">
+          <div class="message-bubble">
+            <div class="message-text">{{ msg.text }}</div>
+            <div class="message-time">{{ msg.timestamp | date:'shortTime' }}</div>
+          </div>
+
+        </div>
+      }
+
+      @if (isLoading()) {
+        <div class="message-wrapper assistant">
+          <p-avatar icon="pi pi-bot" styleClass="assistant-avatar" shape="circle"></p-avatar>
+          <div class="message-bubble loading-bubble">
+            <p-progress-spinner styleClass="chat-spinner" strokeWidth="4"></p-progress-spinner>
+          </div>
+        </div>
+      }
+    </div>
+  </p-scroll-panel>
+
+  <!-- Input Area -->
+  <div class="chat-input-container p-inputgroup">
+    <input 
+      type="text" 
+      pInputText 
+      placeholder="Type a message..." 
+      [ngModel]="userInput()" 
+      (ngModelChange)="userInput.set($event)"
+      (keyup.enter)="sendMessage()" 
+      [disabled]="isLoading()"
+    />
+    <p-button 
+      icon="pi pi-send" 
+      (onClick)="sendMessage()" 
+      [disabled]="!userInput().trim() || isLoading()">
+    </p-button>
+  </div>
+</p-card>

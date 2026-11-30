@@ -1,0 +1,92 @@
+// Scoped host block to control the overall layout container
+:host {
+  display: block;
+  max-width: 650px;
+  margin: 2rem auto;
+  font-family: var(--font-family, sans-serif);
+}
+
+// Target the internal chat card layout
+::ng-deep {
+  .chat-card {
+    .p-card-body {
+      padding: 1.25rem;
+    }
+  }
+
+  // Scroll panel sizing
+  .chat-scroll-panel {
+    border: 1px solid var(--surface-border, #e4e4e7);
+    border-radius: 8px;
+    background: var(--surface-ground, #fafafa);
+    margin-bottom: 1rem;
+  }
+}
+
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.message-wrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+
+  &.user {
+    flex-direction: row-reverse;
+
+    .message-ubble, .message-bubble {
+      background-color: var(--primary-color, #3b82f6);
+      color: #ffffff;
+      border-bottom-right-radius: 2px;
+    }
+
+    .message-time {
+      text-align: right;
+      color: rgba(255, 255, 255, 0.7);
+    }
+  }
+
+  &.assistant {
+    flex-direction: row;
+
+    .message-bubble {
+      background-color: var(--surface-card, #ffffff);
+      color: var(--text-color, #18181b);
+      border-bottom-left-radius: 2px;
+      border: 1px solid var(--surface-border, #e4e4e7);
+    }
+
+    .message-time {
+      color: var(--text-color-secondary, #71717a);
+    }
+  }
+}
+
+.message-bubble {
+  max-width: 75%;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  .message-time {
+    font-size: 0.7rem;
+    margin-top: 0.25rem;
+  }
+}
+
+// Input group row layout alignment fix
+.chat-input-container {
+  display: flex;
+  gap: 0.5k;
+  width: 100%;
+
+  input {
+    flex: 1;
+  }
+}
